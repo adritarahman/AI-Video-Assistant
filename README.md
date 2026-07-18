@@ -1,18 +1,19 @@
 # AI-Video-Assistant
 An end-to-end, Streamlit-based AI pipeline that processes YouTube videos and local media files to extract deep insights, structured summaries, and allows you to chat directly with the video context using Retrieval-Augmented Generation (RAG).
-## ✨ Features  
+## ✨ Features
 
-* **Universal Input:** Process both YouTube URLs and local audio/video files.  
-* **Automated Transcription:** High-accuracy audio extraction and text transcription.  
-* **Insight Extraction:** Automatically generates:  
-  * 📌 Smart Titles  
-  * 📋 Comprehensive Summaries  
-  * ✅ Action Items  
-  * 🔑 Key Decisions  
-  * ❓ Open Questions  
+* **Universal Input Processing:** Automatically detects and handles both YouTube URLs and local audio/video media files.
+* **Standardized Audio Pipeline:** Converts multi-channel media down to optimal speech-to-text specs (16kHz Mono WAV) to maximize inference accuracy.
+* **Defensive Chunking:** Intelligently splits long audio tracking into manageable 10-minute segments to handle processing safely within limited runtime memory.
+* **Automated Transcription:** High-accuracy transcription leveraging memory-cached open-source sequence processing.
+* **Insight Extraction:** Automatically generates:
+  * 📌 Smart Titles
+  * 📋 Comprehensive Summaries
+  * ✅ Action Items
+  * 🔑 Key Decisions
+  * ❓ Open Questions
 * **Interactive RAG Chat:** Ask specific questions about the meeting, lecture, or video, and get context-aware answers instantly.
 * **Modern UI:** Clean, multi-tab Streamlit interface with session persistence for an optimal user experience.
-
 ## 📂 Project Structure
 
 ```text
@@ -44,6 +45,7 @@ Create a .env file in the root directory and add your API keys (e.g., OpenAI, Hu
 Code snippet
 # .env
 OPENAI_API_KEY=your_api_key_here
+WHISPER_MODEL=small            # Options: tiny, base, small, medium, large
 # Add other necessary keys here
 5. Run the Application
 To launch the Streamlit UI:
@@ -57,8 +59,10 @@ python main.py
 🛠️ Tech Stack
 Frontend: Streamlit
 
-Backend Pipeline: Python
+Media Handling: yt-dlp (YouTube downloading) & pydub (Audio formatting and chunking)
 
-Environment Management: python-dotenv
+Speech-to-Text: OpenAI Whisper (Local transformer-based audio transcription)
 
-AI/LLM Integration: (Add your specific models/frameworks here, e.g., PyTorch, Hugging Face Transformers, LangChain)
+Backend Machine Learning: PyTorch & Hugging Face
+
+Orchestration & RAG Framework: LangChain
